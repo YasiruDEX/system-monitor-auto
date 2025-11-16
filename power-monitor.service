@@ -1,0 +1,29 @@
+[Unit]
+Description=Power Monitor Service - Monitors laptop power status and sends email notifications
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/power_monitor/power_monitor.py
+Restart=always
+RestartSec=10
+User=root
+
+# Security settings
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=true
+ReadWritePaths=/var/log
+
+# Resource limits
+MemoryLimit=100M
+CPUQuota=10%
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=power-monitor
+
+[Install]
+WantedBy=multi-user.target

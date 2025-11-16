@@ -1,0 +1,17 @@
+[Unit]
+Description=System Metrics Collection Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/power_monitor/system_metrics.py
+User=root
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=system-metrics
+
+[Install]
+WantedBy=multi-user.target

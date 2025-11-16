@@ -1,0 +1,11 @@
+[Unit]
+Description=System Metrics Collection Timer - Runs every 2 hours
+Requires=system-metrics.service
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=2h
+Unit=system-metrics.service
+
+[Install]
+WantedBy=timers.target
