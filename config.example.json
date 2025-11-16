@@ -1,0 +1,8 @@
+{
+    "email_from": "your-email@gmail.com",
+    "email_to": "recipient@example.com",
+    "email_password": "your-google-app-password",
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 465,
+    "groq_api_key": "your-groq-api-key-here"
+}
